@@ -4,12 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<meta name="google-adsense-account" content="ca-pub-5726177251340565">
 <meta name="description" content="BambuVídeo — free video tools that run entirely in your browser: compress for WhatsApp, convert, trim, extract MP3, make GIFs and more. No login, no watermark, your video never leaves your device.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20x%3D%221.5%22%20y%3D%221.5%22%20width%3D%2245%22%20height%3D%2245%22%20rx%3D%2212%22%20fill%3D%22%234c1d95%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%227%22%20width%3D%226%22%20height%3D%2234%22%20rx%3D%223%22%20fill%3D%22%237ee2a8%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2217.5%22%20width%3D%226%22%20height%3D%222.4%22%20fill%3D%22%234c1d95%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2228.5%22%20width%3D%226%22%20height%3D%222.4%22%20fill%3D%22%234c1d95%22%2F%3E%3Cpath%20d%3D%22M22%2015.5v17c0%201.6%201.7%202.6%203.1%201.8l13.4-8.5c1.3-.8%201.3-2.7%200-3.6L25.1%2013.7C23.7%2012.9%2022%2013.9%2022%2015.5z%22%20fill%3D%22%23ffffff%22%2F%3E%3C/svg%3E">
 <title>BambuVídeo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3XKNFJ2JWL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3XKNFJ2JWL');</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5726177251340565" crossorigin="anonymous"></script>
 <style>
 :root{color-scheme:light dark;
 --bg:#eef0fa;--surface:#fff;--surface2:#e2e5f6;--ink:#1a1c30;--muted:#5d6080;--line:#d4d8ee;
@@ -27,9 +33,12 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 button,select,input[type="text"],input[type="number"]{min-height:38px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.header-in{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px}
+.header-in{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.2rem;background:none;border:0;padding:4px 0;color:var(--ink)}
 .brand .vid{color:var(--accent)}.brand svg{flex:none}.header-spacer{flex:1}
+.fam-badge{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--muted);font-weight:700;font-size:.85rem;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 13px;min-height:36px}
+.fam-badge:hover{color:var(--accent);border-color:var(--accent)}
+.fam-badge svg{color:var(--green);flex:none}
 .lang-switch{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
 .lang-switch button{border:0;background:none;padding:7px 13px;min-height:36px;font-size:.85rem;font-weight:700;color:var(--muted)}
 .lang-switch button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
@@ -56,10 +65,16 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 8
 .card .tag{align-self:flex-start;font-size:.72rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--coral);border:1px solid color-mix(in srgb,var(--coral) 45%,transparent);border-radius:999px;padding:2px 9px}
 @media (max-width:560px){.card.hero-card{grid-column:span 1}}
 .empty-msg{text-align:center;color:var(--muted);padding:30px 0 50px}
-footer{border-top:1px solid var(--line);margin-top:26px;padding:22px 0 40px;color:var(--muted);font-size:.86rem}
-footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between}
-footer a{color:var(--accent);font-weight:600;text-decoration:none;padding:4px 0;display:inline-block}
-footer .fam{display:flex;flex-wrap:wrap;gap:4px 16px}
+.ad-slot{margin:34px auto 6px;max-width:728px;min-height:0;text-align:center}
+.ad-slot ins{display:block}
+footer{border-top:1px solid var(--line);margin-top:36px;padding:26px 0 40px;color:var(--muted);font-size:.92rem}
+footer .fam-title{font-weight:800;color:var(--ink);margin:0 0 10px;display:flex;align-items:center;gap:8px}
+footer .fam-title svg{color:var(--green)}
+nav.fam{display:flex;flex-wrap:wrap;gap:8px 10px}
+nav.fam a{color:var(--muted);text-decoration:none;font-weight:600;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;min-height:36px;display:inline-flex;align-items:center}
+nav.fam a:hover{color:var(--accent);border-color:var(--accent)}
+nav.fam a[aria-current="page"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+#footerNote{margin:0 0 18px}
 .tool-view{padding:22px 0 56px}
 .back-btn{display:inline-flex;align-items:center;gap:7px;background:none;border:0;color:var(--accent);font-weight:700;padding:8px 4px;min-height:40px}
 .tool-head h2{margin:2px 0 4px;font-size:1.55rem;font-weight:800}
@@ -119,19 +134,16 @@ footer .fam{display:flex;flex-wrap:wrap;gap:4px 16px}
 .preset-row{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 2px}
 .preset{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-weight:800;font-size:.88rem;min-height:40px;color:var(--ink)}
 .preset[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+@media (max-width:560px){.header-in{padding:10px 14px}.wrap{padding:0 14px}.panel{padding:16px}.field input[type="range"]{width:180px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-3XKNFJ2JWL"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3XKNFJ2JWL');</script>
-<!-- Google AdSense -->
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5726177251340565" crossorigin="anonymous"></script>
 </head>
 <body>
 <header><div class="header-in">
 <button class="brand" id="brandBtn" aria-label="BambuVídeo">
 <svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><rect x="1.5" y="1.5" width="45" height="45" rx="12" fill="#4c1d95"/><rect x="7" y="7" width="6" height="34" rx="3" fill="#7ee2a8"/><rect x="7" y="17.5" width="6" height="2.4" fill="#4c1d95"/><rect x="7" y="28.5" width="6" height="2.4" fill="#4c1d95"/><path d="M22 15.5v17c0 1.6 1.7 2.6 3.1 1.8l13.4-8.5c1.3-.8 1.3-2.7 0-3.6L25.1 13.7C23.7 12.9 22 13.9 22 15.5z" fill="#fff"/></svg>
 <span>Bambu<span class="vid">Vídeo</span></span></button>
+<a class="fam-badge" href="https://mariobignami.github.io/" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 22V8"/><path d="M12 8C12 5 9.5 3 6 3c0 3.5 2 5.5 6 5z"/><path d="M12 13c0-3 2.5-5 6-5 0 3.5-2 5.5-6 5z"/></svg><span id="famBadge">Família Bambu</span></a>
 <div class="header-spacer"></div>
 <div class="lang-switch" role="group" aria-label="Language">
 <button data-lang="pt" aria-pressed="true">PT</button><button data-lang="en" aria-pressed="false">EN</button><button data-lang="es" aria-pressed="false">ES</button>
@@ -158,12 +170,18 @@ footer .fam{display:flex;flex-wrap:wrap;gap:4px 16px}
 <div class="tool-head"><h2 id="toolTitle"></h2><p id="toolDesc"></p></div>
 <div class="panel" id="toolPanel"></div>
 </section>
+
+<div class="ad-slot" id="adSlot">
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5726177251340565" data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
 </main>
 
 <footer><div class="wrap">
-<div id="footerNote"></div>
+<p id="footerNote"></p>
+<p class="fam-title"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 22V8"/><path d="M12 8C12 5 9.5 3 6 3c0 3.5 2 5.5 6 5z"/><path d="M12 13c0-3 2.5-5 6-5 0 3.5-2 5.5-6 5z"/></svg><span id="famTitle">Família Bambu</span></p>
 <nav class="fam" id="familyLinks" aria-label="Bambu"></nav>
 </div></footer>
+<script>(window.adsbygoogle=window.adsbygoogle||[]).push({});</script>
 
 <script>
 "use strict";
@@ -173,12 +191,12 @@ heroTitle:'Vídeo do seu jeito, <span class="hl">sem sair do aparelho</span>',
 heroSub:'Comprima para o WhatsApp, converta, corte, tire o áudio e faça GIFs. Tudo grátis, sem login, sem marca d\u2019água e sem fila: o processamento acontece no seu navegador e o vídeo nunca é enviado para servidor nenhum.',
 badge1:'100% no seu aparelho',badge2:'Sem login',badge3:'Sem marca d\u2019água',badge4:'Grátis, sem limite de uso',
 searchPh:'Buscar ferramenta…',emptyMsg:'Nenhuma ferramenta encontrada com esse nome.',
-back:'← Todas as ferramentas',footerNote:'BambuVídeo roda inteiro no seu navegador. Nenhum vídeo sai do seu aparelho.',
+back:'← Todas as ferramentas',famBadge:'Família Bambu',famTitle:'Família Bambu',portal:'Portal',footerNote:'BambuVídeo faz parte da Família Bambu: ferramentas gratuitas que rodam no seu navegador. Nenhum vídeo sai do seu aparelho.',
 dropTitle:'Arraste o vídeo aqui ou toque para escolher',dropSub:'MP4, MOV, MKV, WebM, AVI e outros formatos comuns',
 dropMulti:'Arraste os vídeos aqui ou toque para escolher vários',
 chooseAudio:'Escolher arquivo de áudio',audioChosen:'Áudio novo',
 run:'Processar',cancel:'Cancelar',download:'Baixar resultado',again:'Processar outro',
-loadingEngine:'Baixando o motor de vídeo (cerca de 8 MB, só na primeira vez)…',
+loadingEngine:'Baixando o motor de vídeo (cerca de 32 MB, só na primeira vez)…',
 processing:'Processando…',elapsed:'decorridos',cancelled:'Processo cancelado. Nada foi alterado no seu arquivo.',
 errGeneric:'Algo deu errado ao processar. Tente outro formato de saída ou um arquivo menor.',
 errNoFile:'Escolha um vídeo primeiro.',errTooBig:'Este arquivo passa de 1,5 GB. O navegador não tem memória suficiente para processar vídeos desse tamanho aqui. Corte o vídeo em partes menores em outro aparelho ou reduza antes.',
@@ -230,12 +248,12 @@ heroTitle:'Your video, your way, <span class="hl">never leaving your device</spa
 heroSub:'Compress for WhatsApp, convert, trim, extract the audio and make GIFs. All free, no login, no watermark, no queue: processing happens in your browser and your video is never uploaded anywhere.',
 badge1:'100% on your device',badge2:'No login',badge3:'No watermark',badge4:'Free, no usage limit',
 searchPh:'Search tools…',emptyMsg:'No tool found with that name.',
-back:'← All tools',footerNote:'BambuVídeo runs entirely in your browser. No video ever leaves your device.',
+back:'← All tools',famBadge:'Bambu Family',famTitle:'Bambu Family',portal:'Portal',footerNote:'BambuVídeo is part of the Bambu Family: free tools that run in your browser. No video ever leaves your device.',
 dropTitle:'Drag your video here or tap to choose',dropSub:'MP4, MOV, MKV, WebM, AVI and other common formats',
 dropMulti:'Drag your videos here or tap to choose several',
 chooseAudio:'Choose audio file',audioChosen:'New audio',
 run:'Process',cancel:'Cancel',download:'Download result',again:'Process another',
-loadingEngine:'Downloading the video engine (about 8 MB, first time only)…',
+loadingEngine:'Downloading the video engine (about 32 MB, first time only)…',
 processing:'Processing…',elapsed:'elapsed',cancelled:'Cancelled. Your file was not changed.',
 errGeneric:'Something went wrong while processing. Try another output format or a smaller file.',
 errNoFile:'Choose a video first.',errTooBig:'This file is over 1.5 GB. The browser does not have enough memory to process videos that large here. Trim it into smaller parts first.',
@@ -287,12 +305,12 @@ heroTitle:'Tu video a tu manera, <span class="hl">sin salir de tu dispositivo</s
 heroSub:'Comprime para WhatsApp, convierte, corta, extrae el audio y crea GIFs. Todo gratis, sin registro, sin marca de agua y sin filas: el procesamiento ocurre en tu navegador y tu video nunca se sube a ningún servidor.',
 badge1:'100% en tu dispositivo',badge2:'Sin registro',badge3:'Sin marca de agua',badge4:'Gratis, sin límite de uso',
 searchPh:'Buscar herramienta…',emptyMsg:'Ninguna herramienta con ese nombre.',
-back:'← Todas las herramientas',footerNote:'BambuVídeo funciona entero en tu navegador. Ningún video sale de tu dispositivo.',
+back:'← Todas las herramientas',famBadge:'Familia Bambu',famTitle:'Familia Bambu',portal:'Portal',footerNote:'BambuVídeo forma parte de la Familia Bambu: herramientas gratuitas que funcionan en tu navegador. Ningún video sale de tu dispositivo.',
 dropTitle:'Arrastra tu video aquí o toca para elegir',dropSub:'MP4, MOV, MKV, WebM, AVI y otros formatos comunes',
 dropMulti:'Arrastra tus videos aquí o toca para elegir varios',
 chooseAudio:'Elegir archivo de audio',audioChosen:'Audio nuevo',
 run:'Procesar',cancel:'Cancelar',download:'Descargar resultado',again:'Procesar otro',
-loadingEngine:'Descargando el motor de video (unos 8 MB, solo la primera vez)…',
+loadingEngine:'Descargando el motor de video (unos 32 MB, solo la primera vez)…',
 processing:'Procesando…',elapsed:'transcurridos',cancelled:'Proceso cancelado. Tu archivo no cambió.',
 errGeneric:'Algo salió mal al procesar. Prueba otro formato de salida o un archivo más pequeño.',
 errNoFile:'Elige un video primero.',errTooBig:'Este archivo supera 1,5 GB. El navegador no tiene memoria suficiente para procesar videos tan grandes aquí. Córtalo en partes más pequeñas primero.',
@@ -417,14 +435,25 @@ function renderHome(){
  $('emptyMsg').textContent=t('emptyMsg');
  $('backBtn').textContent=t('back');
  $('footerNote').textContent=t('footerNote');
- var fam=[['BambuPDF','https://mariobignami.github.io/bambupdf/'],
-  ['BambuDev','https://mariobignami.github.io/bambu-dev/'],
-  ['BambuCalc','https://mariobignami.github.io/bambu-calc/'],
+ $('famBadge').textContent=t('famBadge');
+ $('famTitle').textContent=t('famTitle');
+ var fam=[['portal','https://mariobignami.github.io/'],
+  ['BambuPDF','https://mariobignami.github.io/bambupdf/'],
+  ['BambuVídeo','https://mariobignami.github.io/bambu-video/'],
+  ['BambuÁudio','https://mariobignami.github.io/bambu-audio/'],
   ['BambuFoto','https://mariobignami.github.io/bambu-foto/'],
   ['BambuQR','https://mariobignami.github.io/bambu-qr/'],
-  ['BambuCurrículo','https://mariobignami.github.io/bambu-curriculo/']];
+  ['BambuCurrículo','https://mariobignami.github.io/bambu-curriculo/'],
+  ['BambuCalc','https://mariobignami.github.io/bambu-calc/'],
+  ['BambuDev','https://mariobignami.github.io/bambu-dev/'],
+  ['BambuNegócio','https://mariobignami.github.io/bambu-negocio/'],
+  ['BambuTexto','https://mariobignami.github.io/bambu-texto/'],
+  ['BambuMoeda','https://mariobignami.github.io/bambu-moeda/'],
+  ['FipeFácil','https://mariobignami.github.io/fipefacil/']];
  $('familyLinks').innerHTML=fam.map(function(f){
-   return '<a href="'+f[1]+'" target="_blank" rel="noopener">'+f[0]+'</a>';}).join('');
+   var label=f[0]==='portal'?t('portal'):f[0];
+   var cur=f[0]==='BambuVídeo'?' aria-current="page"':'';
+   return '<a href="'+f[1]+'" target="_blank" rel="noopener"'+cur+'>'+esc(label)+'</a>';}).join('');
  renderGrid($('searchInput').value||'');
  document.querySelectorAll('.lang-switch button').forEach(function(b){
    b.setAttribute('aria-pressed',b.getAttribute('data-lang')===lang?'true':'false');});
