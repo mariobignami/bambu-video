@@ -782,9 +782,17 @@ async function loadScriptFallback(path){
  throw lastErr||new Error('load '+path);
 }
 var blobCache={};
+/* Own toBlobURL: the util package's UMD build leaves its global
+   undefined in real browsers, so don't depend on it. */
+async function toBlobURL(url,mime){
+ var r=await fetch(url);
+ if(!r.ok)throw new Error('HTTP '+r.status+' '+url);
+ var blob=await r.blob();
+ return URL.createObjectURL(new Blob([blob],{type:mime}));
+}
 async function blobUrlFallback(path,mime){
  if(blobCache[path])return blobCache[path];
- var toBlobURL=window.FFmpegUtil.toBlobURL,lastErr=null;
+ var lastErr=null;
  for(var i=0;i<CDNS.length;i++){
    try{blobCache[path]=await toBlobURL(CDNS[i]+path,mime);return blobCache[path];}
    catch(e){lastErr=e;}
@@ -825,7 +833,6 @@ async function esmWorkerBlobURL(){
 }
 async function loadEngineAttempt(strategy){
  if(!window.FFmpegWASM)await loadScriptFallback('@ffmpeg/ffmpeg@0.12.15/dist/umd/ffmpeg.js');
- if(!window.FFmpegUtil)await loadScriptFallback('@ffmpeg/util@0.12.2/dist/umd/index.js');
  var ff=newFFmpeg();
  try{
    if(strategy==='esm'){
