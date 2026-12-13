@@ -768,31 +768,116 @@ function updateEstimate(){
 }
 
 /* ---------- ffmpeg engine (single-thread, works on GitHub Pages) ---------- */
-var CDN='https://cdn.jsdelivr.net/npm/';
+var CDNS=['https://cdn.jsdelivr.net/npm/','https://unpkg.com/'];
 function loadScript(src){return new Promise(function(resolve,reject){
  var s=document.createElement('script');s.src=src;
- s.onload=resolve;s.onerror=function(){reject(new Error('load '+src));};
+ s.onload=resolve;s.onerror=function(){s.remove();reject(new Error('load '+src));};
  document.head.appendChild(s);});}
+async function loadScriptFallback(path){
+ var lastErr=null;
+ for(var i=0;i<CDNS.length;i++){
+   try{await loadScript(CDNS[i]+path);return;}
+   catch(e){lastErr=e;}
+ }
+ throw lastErr||new Error('load '+path);
+}
+var blobCache={};
+async function blobUrlFallback(path,mime){
+ if(blobCache[path])return blobCache[path];
+ var toBlobURL=window.FFmpegUtil.toBlobURL,lastErr=null;
+ for(var i=0;i<CDNS.length;i++){
+   try{blobCache[path]=await toBlobURL(CDNS[i]+path,mime);return blobCache[path];}
+   catch(e){lastErr=e;}
+ }
+ throw lastErr||new Error('fetch '+path);
+}
+async function fetchTextFallback(path){
+ var lastErr=null;
+ for(var i=0;i<CDNS.length;i++){
+   try{
+     var r=await fetch(CDNS[i]+path);
+     if(!r.ok)throw new Error('HTTP '+r.status+' '+CDNS[i]+path);
+     return await r.text();
+   }catch(e){lastErr=e;}
+ }
+ throw lastErr||new Error('fetch '+path);
+}
+function newFFmpeg(){
+ var ff=new window.FFmpegWASM.FFmpeg();
+ ff.on('log',function(ev){state.logBuf.push(ev.message);
+   if(state.logBuf.length>400)state.logBuf.shift();});
+ ff.on('progress',function(ev){if(state.progressCb)state.progressCb(ev);});
+ return ff;
+}
+/* The ESM class worker (dist/esm/worker.js) imports ./const.js and
+   ./errors.js, which a blob URL cannot resolve. Inline those two small
+   modules so the worker is one self-contained module script. */
+async function esmWorkerBlobURL(){
+ if(blobCache.esmWorker)return blobCache.esmWorker;
+ var base='@ffmpeg/ffmpeg@0.12.15/dist/esm/';
+ var parts=await Promise.all([fetchTextFallback(base+'const.js'),
+   fetchTextFallback(base+'errors.js'),fetchTextFallback(base+'worker.js')]);
+ var code=parts[0].replace(/^export /gm,'')+'\n'
+   +parts[1].replace(/^export /gm,'')+'\n'
+   +parts[2].replace(/^import[\s\S]*?from\s+"[^"]+";/gm,'');
+ blobCache.esmWorker=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
+ return blobCache.esmWorker;
+}
+async function loadEngineAttempt(strategy){
+ if(!window.FFmpegWASM)await loadScriptFallback('@ffmpeg/ffmpeg@0.12.15/dist/umd/ffmpeg.js');
+ if(!window.FFmpegUtil)await loadScriptFallback('@ffmpeg/util@0.12.2/dist/umd/index.js');
+ var ff=newFFmpeg();
+ try{
+   if(strategy==='esm'){
+     /* classWorkerURL spawns a module worker: it needs the ESM worker,
+        which dynamic-imports the ESM core. */
+     await ff.load({
+       coreURL:await blobUrlFallback('@ffmpeg/core@0.12.10/dist/esm/ffmpeg-core.js','text/javascript'),
+       wasmURL:await blobUrlFallback('@ffmpeg/core@0.12.10/dist/esm/ffmpeg-core.wasm','application/wasm'),
+       classWorkerURL:await esmWorkerBlobURL()
+     });
+   }else if(strategy==='classic'){
+     /* No classWorkerURL: the UMD build spawns its classic 814 worker
+        from the directory ffmpeg.js was loaded from. */
+     await ff.load({
+       coreURL:await blobUrlFallback('@ffmpeg/core@0.12.10/dist/umd/ffmpeg-core.js','text/javascript'),
+       wasmURL:await blobUrlFallback('@ffmpeg/core@0.12.10/dist/umd/ffmpeg-core.wasm','application/wasm')
+     });
+   }else{
+     /* Single-thread @ffmpeg/core: 814.ffmpeg.js is the class worker, so
+        it goes in classWorkerURL. workerURL only exists on core-mt
+        (ffmpeg-core.worker.js); passing the class worker there made
+        ff.load() fail immediately on the published site. */
+     await ff.load({
+       coreURL:await blobUrlFallback('@ffmpeg/core@0.12.10/dist/umd/ffmpeg-core.js','text/javascript'),
+       wasmURL:await blobUrlFallback('@ffmpeg/core@0.12.10/dist/umd/ffmpeg-core.wasm','application/wasm'),
+       classWorkerURL:await blobUrlFallback('@ffmpeg/ffmpeg@0.12.15/dist/umd/814.ffmpeg.js','text/javascript')
+     });
+   }
+ }catch(e){try{ff.terminate();}catch(_){}throw e;}
+ return ff;
+}
 async function loadEngine(onStatus){
  if(state.ffmpeg)return state.ffmpeg;
  if(state.ffmpegLoading)return state.ffmpegLoading;
  state.ffmpegLoading=(async function(){
    if(onStatus)onStatus(t('loadingEngine'));
-   if(!window.FFmpegWASM)await loadScript(CDN+'@ffmpeg/ffmpeg@0.12.15/dist/umd/ffmpeg.js');
-   if(!window.FFmpegUtil)await loadScript(CDN+'@ffmpeg/util@0.12.2/dist/umd/index.js');
-   var toBlobURL=window.FFmpegUtil.toBlobURL;
-   var ff=new window.FFmpegWASM.FFmpeg();
-   ff.on('log',function(ev){state.logBuf.push(ev.message);
-     if(state.logBuf.length>400)state.logBuf.shift();});
-   ff.on('progress',function(ev){if(state.progressCb)state.progressCb(ev);});
-   var coreBase=CDN+'@ffmpeg/core@0.12.10/dist/umd/';
-   await ff.load({
-     coreURL:await toBlobURL(coreBase+'ffmpeg-core.js','text/javascript'),
-     wasmURL:await toBlobURL(coreBase+'ffmpeg-core.wasm','application/wasm'),
-     workerURL:await toBlobURL(CDN+'@ffmpeg/ffmpeg@0.12.15/dist/umd/814.ffmpeg.js','text/javascript')
-   });
-   state.ffmpeg=ff;
-   return ff;
+   /* Every engine file already falls back jsdelivr -> unpkg. On top of
+      that, try the worker/core combinations in order: browsers differ
+      on module workers running the classic 814 chunk (it calls
+      importScripts), so a failed combination falls through to the next
+      instead of failing the tool. */
+   var strategies=['umd-class','esm','classic'],errors=[];
+   for(var i=0;i<strategies.length;i++){
+     try{
+       state.ffmpeg=await loadEngineAttempt(strategies[i]);
+       return state.ffmpeg;
+     }catch(e){
+       if(state.cancelled)throw e;
+       errors.push(strategies[i]+': '+((e&&e.name)||'Error')+': '+((e&&e.message)||e));
+     }
+   }
+   throw new Error(errors.join(' | '));
  })();
  try{return await state.ffmpegLoading;}
  catch(e){state.ffmpegLoading=null;throw e;}
@@ -1281,11 +1366,19 @@ function handleRunError(e){
  if(state.cancelled||(e&&e.message==='cancelled')){
    showMsg(esc(t('cancelled')),'info');return;
  }
- var msg=t('errGeneric');
- if(e&&e.message==='bad-range')msg=t('start')+' / '+t('end')+': '+fmtDur(0)+' …';
- if(e&&e.message==='no-audio-file')msg=t('chooseAudio');
- if(e&&e.message==='join-need')msg=t('joinNeed');
- showMsg(esc(msg),'err');
+ var msg=t('errGeneric'),known=false;
+ if(e&&e.message==='bad-range'){msg=t('start')+' / '+t('end')+': '+fmtDur(0)+' …';known=true;}
+ if(e&&e.message==='no-audio-file'){msg=t('chooseAudio');known=true;}
+ if(e&&e.message==='join-need'){msg=t('joinNeed');known=true;}
+ var html=esc(msg);
+ if(!known&&e){
+   var detail=(e.name?e.name+': ':'')+(e.message||String(e));
+   var tail=state.logBuf.slice(-3).join(' | ');
+   if(tail&&detail.indexOf(tail)<0)detail+=' — '+tail;
+   html+='<br><small style="display:block;margin-top:6px;word-break:break-word;opacity:.85">'
+     +esc(detail)+'</small>';
+ }
+ showMsg(html,'err');
 }
 async function runCurrent(){
  if(state.busy)return;
