@@ -140,10 +140,10 @@ nav.fam a[aria-current="page"]{background:var(--accent);color:var(--accent-ink);
 <!-- BAMBU-SEO -->
 <meta name="keywords" content="comprimir vídeo online grátis, converter mp4, cortar vídeo online, extrair áudio de vídeo, vídeo para gif">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<link rel="canonical" href="https://video.portalbambu.com.br/">
+<link rel="canonical" href="https://portalbambu.com.br/video/">
 <meta property="og:title" content="BambuVídeo">
 <meta property="og:description" content="BambuVídeo: comprimir vídeo online grátis, converter MP4, cortar vídeo, extrair áudio e fazer GIF direto no navegador, sem cadastro.">
-<meta property="og:url" content="https://video.portalbambu.com.br/">
+<meta property="og:url" content="https://portalbambu.com.br/video/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Família Bambu">
@@ -155,7 +155,7 @@ nav.fam a[aria-current="page"]{background:var(--accent);color:var(--accent-ink);
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "BambuVídeo",
-  "url": "https://video.portalbambu.com.br/",
+  "url": "https://portalbambu.com.br/video/",
   "description": "BambuVídeo: comprimir vídeo online grátis, converter MP4, cortar vídeo, extrair áudio e fazer GIF direto no navegador, sem cadastro.",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "Web",
@@ -512,18 +512,18 @@ function renderHome(){
  $('famBadge').textContent=t('famBadge');
  $('famTitle').textContent=t('famTitle');
  var fam=[['portal','https://portalbambu.com.br/'],
-  ['BambuPDF','https://pdf.portalbambu.com.br/'],
-  ['BambuVídeo','https://video.portalbambu.com.br/'],
-  ['BambuÁudio','https://audio.portalbambu.com.br/'],
-  ['BambuFoto','https://foto.portalbambu.com.br/'],
-  ['BambuQR','https://qr.portalbambu.com.br/'],
-  ['BambuCurrículo','https://curriculo.portalbambu.com.br/'],
-  ['BambuCalc','https://calc.portalbambu.com.br/'],
-  ['BambuDev','https://dev.portalbambu.com.br/'],
-  ['BambuNegócio','https://negocio.portalbambu.com.br/'],
-  ['BambuTexto','https://texto.portalbambu.com.br/'],
-  ['BambuMoeda','https://moeda.portalbambu.com.br/'],
-  ['FipeFácil','https://fipe.portalbambu.com.br/']];
+  ['BambuPDF','https://portalbambu.com.br/pdf/'],
+  ['BambuVídeo','https://portalbambu.com.br/video/'],
+  ['BambuÁudio','https://portalbambu.com.br/audio/'],
+  ['BambuFoto','https://portalbambu.com.br/foto/'],
+  ['BambuQR','https://portalbambu.com.br/qr/'],
+  ['BambuCurrículo','https://portalbambu.com.br/curriculo/'],
+  ['BambuCalc','https://portalbambu.com.br/calc/'],
+  ['BambuDev','https://portalbambu.com.br/dev/'],
+  ['BambuNegócio','https://portalbambu.com.br/negocio/'],
+  ['BambuTexto','https://portalbambu.com.br/texto/'],
+  ['BambuMoeda','https://portalbambu.com.br/moeda/'],
+  ['FipeFácil','https://portalbambu.com.br/fipe/']];
  $('familyLinks').innerHTML=fam.map(function(f){
    var label=f[0]==='portal'?t('portal'):f[0];
    var cur=f[0]==='BambuVídeo'?' aria-current="page"':'';
