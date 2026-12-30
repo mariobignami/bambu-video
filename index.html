@@ -245,13 +245,18 @@ nav.fam a[aria-current="page"]{background:var(--accent);color:var(--accent-ink);
 <div class="panel" id="toolPanel"></div>
 </section>
 
-<div class="ad-slot" id="adSlot">
-<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5726177251340565" data-ad-slot="3191846831" data-ad-format="auto" data-full-width-responsive="true"></ins>
-</div>
+
 </main>
 
 <!-- bambu:seo-tool -->
 
+
+<section class="bambu-conteudo-editorial" style="max-width:880px;margin:40px auto;padding:0 20px;line-height:1.65">
+<h2>Edição de vídeo rápida, sem programa pesado</h2>
+<p>Aqui você comprime vídeo para caber no envio, converte de um formato para outro, corta o trecho que interessa, extrai o áudio, remove o áudio, faz GIF a partir de um trecho, captura quadros como imagem, redimensiona, gira e junta vários vídeos num só.</p>
+<p>Serve para quem grava com o celular e precisa resolver na hora: diminuir o vídeo da família para mandar no WhatsApp, cortar só a parte boa de uma gravação longa, tirar o áudio de uma aula para ouvir no carro, ou montar um GIF de um momento engraçado para compartilhar.</p>
+<p>Limites: vídeo é o tipo de arquivo mais pesado para processar no navegador. Gravações longas ou em 4K podem demorar bastante e, em celular simples, podem falhar; nesses casos, corte um trecho menor primeiro ou use um computador. Comprimir sempre envolve alguma perda de qualidade, então guarde o arquivo original.</p>
+</section>
 <footer><div class="wrap">
 <p id="footerNote"></p>
 <p class="fam-title"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 22V8"/><path d="M12 8C12 5 9.5 3 6 3c0 3.5 2 5.5 6 5z"/><path d="M12 13c0-3 2.5-5 6-5 0 3.5-2 5.5-6 5z"/></svg><span id="famTitle">Família Bambu</span></p>
@@ -440,7 +445,7 @@ function detectLang(){
  var q=new URLSearchParams(location.search).get('lang');
  if(q&&I18N[q])return q;
  try{var saved=localStorage.getItem('bambuvideo-lang');if(saved&&I18N[saved])return saved;}catch(e){}
- var nav=(navigator.language||'en').toLowerCase();
+ var nav='pt';
  if(nav.indexOf('pt')===0)return 'pt';
  if(nav.indexOf('es')===0)return 'es';
  return 'en';
